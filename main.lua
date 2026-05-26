@@ -1,7 +1,7 @@
 repeat task.wait() until game:IsLoaded()
 
 -- =======================================================
--- PINATHUB | SYMBIOTE (WINDUI v2)
+-- PINATHUB | SYMBIOTE
 -- =======================================================
 
 -- ============================================
@@ -44,8 +44,8 @@ logoGui.Parent = player:WaitForChild("PlayerGui", 5)
 
 local logoButton = Instance.new("ImageButton")
 logoButton.Name = "LogoButton"
-logoButton.Size = UDim2.new(0, 50, 0, 50)
-logoButton.Position = UDim2.new(0.5, -25, 0.5, -25)
+logoButton.Size = UDim2.new(0, 60, 0, 60)
+logoButton.Position = UDim2.new(0.5, -30, 0.5, -30)
 logoButton.BackgroundTransparency = 1
 logoButton.Image = "rbxassetid://118264723961739"
 logoButton.ImageColor3 = Color3.fromRGB(180, 0, 255)
@@ -56,8 +56,8 @@ local uiCornerLogo = Instance.new("UICorner")
 uiCornerLogo.CornerRadius = UDim.new(1, 0)
 uiCornerLogo.Parent = logoButton
 
-local hoverTween = TweenService:Create(logoButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 60, 0, 60)})
-local unhoverTween = TweenService:Create(logoButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 50, 0, 50)})
+local hoverTween = TweenService:Create(logoButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 70, 0, 70)})
+local unhoverTween = TweenService:Create(logoButton, TweenInfo.new(0.2), {Size = UDim2.new(0, 60, 0, 60)})
 
 logoButton.MouseEnter:Connect(function() hoverTween:Play() end)
 logoButton.MouseLeave:Connect(function() unhoverTween:Play() end)
@@ -94,7 +94,7 @@ UIS.InputChanged:Connect(function(input)
 end)
 
 -- ============================================
--- LOAD WINDUI v2
+-- LOAD WINDUI
 -- ============================================
 local WindUI = loadstring(game:HttpGet('https://github.com/Footagesus/WindUI/releases/latest/download/main.lua'))()
 
@@ -102,12 +102,11 @@ local window = WindUI:CreateWindow({
     Title = "PinatHub",
     Author = "@viunze on tiktok",
     Folder = "pinathub",
-    Size = UDim2.fromOffset(500, 350),
-    Transparent = true,
+    Size = UDim2.fromOffset(600, 550),
+    Transparent = false,
     Theme = "Dark",
     IsOpenButtonEnabled = false,
-    UserEnabled = true,
-    HasOutline = true,
+    User = {Enabled = true, Anonymous = true},
     SideBarWidth = 150,
 })
 
@@ -900,14 +899,14 @@ local function FarmLoop()
                     while IsRefilling do task.wait(0.2) end
                 end
             end
-            if IsRefilling then task.wait(0.2) goto continue end
+            if IsRefilling then task.wait(0.2); continue end
 
             if not CurrentTarget or not IsTitanValid(CurrentTarget) then
                 CurrentTarget = FindBestTitan()
             end
             if not CurrentTarget or not IsTitanValid(CurrentTarget) then
                 task.wait(0.3)
-                goto continue
+                continue
             end
 
             local char = player.Character
@@ -931,7 +930,7 @@ local function FarmLoop()
                         while IsRefilling do task.wait(0.2) end
                     end
                 end
-                if IsRefilling then goto continue end
+                if IsRefilling then continue end
 
                 if not IsTitanValid(CurrentTarget) then
                     CurrentTarget = nil
@@ -967,14 +966,12 @@ local function FarmLoop()
                                 pcall(function()
                                     if headPart and headPart.Parent then
                                         headPart.Anchored = false
-                                    end
-                                end)
+                                    end                                end)
                             end)
                         end
                     end
                 end
             end
-            ::continue::
         end
     end)
 
@@ -1157,6 +1154,7 @@ local playerSection = tabs.player:Section({Title = "Player Settings"})
 
 playerSection:Toggle({
     Title = "No Clip",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         NoClipEnabled = state
@@ -1167,6 +1165,7 @@ playerSection:Toggle({
 
 playerSection:Toggle({
     Title = "Walk Speed",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         WalkSpeedEnabled = state
@@ -1177,8 +1176,7 @@ playerSection:Toggle({
 
 playerSection:Slider({
     Title = "Walk Speed Amount",
-    Value = {Min = 1, Max = 5, Default = 1},
-    Rounding = 0,
+    Value = {Min = 1, Max = 5, Default = 1, Decimals = 0},
     Callback = function(v)
         WalkSpeedAmount = v
     end
@@ -1188,6 +1186,7 @@ playerSection:Divider()
 
 playerSection:Toggle({
     Title = "Laggy Run",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         LaggyRunEnabled = state
@@ -1198,8 +1197,7 @@ playerSection:Toggle({
 
 playerSection:Slider({
     Title = "Laggy Run Distance",
-    Value = {Min = 1, Max = 10, Default = 1},
-    Rounding = 0,
+    Value = {Min = 1, Max = 10, Default = 1, Decimals = 0},
     Callback = function(v)
         LaggyRunDistance = v
     end
@@ -1207,8 +1205,7 @@ playerSection:Slider({
 
 playerSection:Slider({
     Title = "Laggy Run Delay",
-    Value = {Min = 1, Max = 10, Default = 1},
-    Rounding = 0,
+    Value = {Min = 1, Max = 10, Default = 1, Decimals = 0},
     Callback = function(v)
         LaggyRunDelay = v
     end
@@ -1218,6 +1215,7 @@ playerSection:Divider()
 
 playerSection:Toggle({
     Title = "CTRL + Click to TP",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         CtrlClickTPEnabled = state
@@ -1230,6 +1228,7 @@ playerSection:Divider()
 
 playerSection:Toggle({
     Title = "Infinite Jump",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         InfiniteJumpEnabled = state
@@ -1242,6 +1241,7 @@ playerSection:Divider()
 
 playerSection:Toggle({
     Title = "Change Cursor",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         ChangeCursorEnabled = state
@@ -1252,6 +1252,7 @@ playerSection:Toggle({
 
 playerSection:Toggle({
     Title = "Auto Execute",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         AutoExecuteEnabled = state
@@ -1261,6 +1262,7 @@ playerSection:Toggle({
 
 playerSection:Toggle({
     Title = "Auto Retry",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         AutoRetryEnabled = state
@@ -1274,6 +1276,7 @@ local farmSection = tabs.autofarm:Section({Title = "Auto Farm"})
 
 farmSection:Toggle({
     Title = "Auto Farm",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         AutoFarmEnabled = state
@@ -1295,6 +1298,7 @@ farmSection:Divider()
 
 farmSection:Toggle({
     Title = "Auto Reload",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         AutoReloadEnabled = state
@@ -1306,6 +1310,7 @@ farmSection:Divider()
 
 farmSection:Toggle({
     Title = "Expand Nape Hitbox",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         ExpandNapeHitboxEnabled = state
@@ -1316,8 +1321,7 @@ farmSection:Toggle({
 
 farmSection:Slider({
     Title = "Hitbox Size",
-    Value = {Min = 20, Max = 100, Default = 20},
-    Rounding = 0,
+    Value = {Min = 20, Max = 100, Default = 20, Decimals = 0},
     Callback = function(v)
         NapeHitboxSize = v
         if ExpandNapeHitboxEnabled then ApplyNapeHitbox() end
@@ -1326,6 +1330,7 @@ farmSection:Slider({
 
 farmSection:Toggle({
     Title = "Visualize Hitbox",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         VisualizeHitboxEnabled = state
@@ -1339,6 +1344,7 @@ local variousSection = tabs.various:Section({Title = "Various Settings"})
 
 variousSection:Toggle({
     Title = "Titan ESP",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         TitanESPEnabled = state
@@ -1351,6 +1357,7 @@ variousSection:Divider()
 
 variousSection:Toggle({
     Title = "Auto Refill",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         AutoRefillEnabled = state
@@ -1365,8 +1372,7 @@ local moveSection = tabs.settings:Section({Title = "Character Settings"})
 local walkSpeedValue = 16
 moveSection:Slider({
     Title = "Walk Speed (16-250)",
-    Value = {Min = 16, Max = 250, Default = 16},
-    Rounding = 0,
+    Value = {Min = 16, Max = 250, Default = 16, Decimals = 0},
     Callback = function(v)
         walkSpeedValue = v
         local char = player.Character
@@ -1380,8 +1386,7 @@ moveSection:Slider({
 local jumpPowerValue = 50
 moveSection:Slider({
     Title = "Jump Power (0-500)",
-    Value = {Min = 0, Max = 500, Default = 50},
-    Rounding = 0,
+    Value = {Min = 0, Max = 500, Default = 50, Decimals = 0},
     Callback = function(v)
         jumpPowerValue = v
         local char = player.Character
@@ -1412,6 +1417,7 @@ local serverSection = tabs.settings:Section({Title = "Server"})
 local antiAFKActive = false
 serverSection:Toggle({
     Title = "Anti-AFK",
+    Type = "Checkbox",
     Value = false,
     Callback = function(state)
         antiAFKActive = state
